@@ -115,7 +115,7 @@ merchant category.
 Run the predictor from the project root:
 
 ```bash
-python Starter_file/ml_fraud_prediction.py --top 20
+python3 Starter_file/ml_fraud_prediction.py --top 20
 ```
 
 The output ranks transactions by `ml_fraud_score` and marks likely anomalies
