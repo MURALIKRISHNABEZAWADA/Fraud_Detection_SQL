@@ -58,6 +58,12 @@ After creating the database schema, import the data from the corresponding CSV f
 
 Now that your data is prepared within the database, it's finally time to identify fraudulent transactions using SQL and Pandas DataFrames.
 
+Install the Python dependencies before running the notebooks or the ML predictor:
+
+```bash
+pip install -r requirements.txt
+```
+
 Top 100 highest transactions during early hours i.e. 7:00 to 9:00 AM
 
 ![Early_hour](Images/Early_hour.PNG)
@@ -97,4 +103,23 @@ Another approach to identify fraudulent transactions is to look for outliers in 
 #### Identifying Outliers based on Interquartile Range
 
 ![anomalous_transaction](Images/anomalous_transaction.PNG)
+
+#### ML-based Fraud Prediction
+
+The project now includes an unsupervised machine-learning predictor in
+[`Starter_file/ml_fraud_prediction.py`](Starter_file/ml_fraud_prediction.py).
+It uses an Isolation Forest model to score transactions across multiple signals:
+amount, transaction time, cardholder spending behavior, merchant behavior, and
+merchant category.
+
+Run the predictor from the project root:
+
+```bash
+python Starter_file/ml_fraud_prediction.py --top 20
+```
+
+The output ranks transactions by `ml_fraud_score` and marks likely anomalies
+with `ml_outlier`. Because the dataset does not include confirmed fraud labels,
+the model is unsupervised and should be used to prioritize review rather than as
+a final fraud decision.
 
